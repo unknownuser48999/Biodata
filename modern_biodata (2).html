@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodata - Raj Anil Bende</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes shine {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .ganesh-mantra {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .profile-image-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 25px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 6px solid white;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        .header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease 0.6s both;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header .subtitle {
+            font-size: 18px;
+            opacity: 0.95;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+
+        .content {
+            padding: 50px;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(253, 160, 133, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .highlight:hover::before {
+            left: 100%;
+        }
+
+        .highlight:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(253, 160, 133, 0.5);
+        }
+
+        .highlight-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .highlight h2 {
+            color: #c23616;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .highlight p {
+            color: #2d3436;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .section {
+            margin-bottom: 45px;
+            animation: fadeInUp 0.8s ease both;
+        }
+
+        .section:nth-child(2) { animation-delay: 0.1s; }
+        .section:nth-child(3) { animation-delay: 0.2s; }
+        .section:nth-child(4) { animation-delay: 0.3s; }
+        .section:nth-child(5) { animation-delay: 0.4s; }
+        .section:nth-child(6) { animation-delay: 0.5s; }
+        .section:nth-child(7) { animation-delay: 0.6s; }
+
+        .section-title {
+            font-size: 28px;
+            color: #667eea;
+            border-bottom: 4px solid #ff6b6b;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 700;
+        }
+
+        .section-icon {
+            font-size: 32px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .info-item {
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .info-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            border-left-width: 8px;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-value {
+            color: #555;
+            font-size: 17px;
+            font-weight: 500;
+        }
+
+        .family-member {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border-left: 5px solid #ff6b6b;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .family-member:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+        }
+
+        .family-icon {
+            font-size: 32px;
+            min-width: 40px;
+        }
+
+        .family-member strong {
+            color: #c23616;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .contact-box {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 30px;
+            border-radius: 20px;
+            border: 3px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .contact-box:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .contact-item {
+            margin-bottom: 20px;
+            font-size: 16px;
+            line-height: 1.8;
+            display: flex;
+            align-items: start;
+            gap: 15px;
+        }
+
+        .contact-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-icon {
+            font-size: 24px;
+            min-width: 30px;
+            margin-top: 2px;
+        }
+
+        .contact-item strong {
+            color: #2d3436;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .education-item {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        .education-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(142, 197, 252, 0.4);
+        }
+
+        .education-icon {
+            font-size: 32px;
+        }
+
+        .print-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: block;
+            margin: 40px auto 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .print-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .print-btn:active {
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 30px 25px;
+            }
+            
+            .header h1 {
+                font-size: 32px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+            
+            .print-btn {
+                display: none;
+            }
+            
+            .info-item, .family-member, .education-item, .contact-box, .highlight {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="ganesh-mantra">|| श्री गणेशाय नमः ||</div>
+            <div class="profile-image-container">
+                <div class="profile-image">👤</div>
+            </div>
+            <h1>Raj Anil Bende</h1>
+            <div class="subtitle">Biodata for Matrimonial Alliance</div>
+        </div>
+
+        <div class="content">
+            <div class="highlight">
+                <div class="highlight-icon">💼</div>
+                <h2>HSE Officer</h2>
+                <p>Annual Income: ₹6 Lakhs</p>
+            </div>
+
+            <div class="section">
+                <div class="section-title">
+                    <span class="section-icon">👨</span>
+                    Personal Information
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">📅 Date of Birth</div>
+                        <div class="info-value">24th September 1998</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">⏰ Time of Birth</div>
+                        <div class="info-value">02:15 PM (Afternoon)</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">📍 Place of Birth</div>
+                        <div class="info-value">Chas (Rajgurunagar, Khed)</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">♊ Rashi</div>
+                        <div class="info-value">Mithun (Gemini)</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">🔴 Mangalik</div>
+                        <div class="info-value">No</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">🕉️ Religion</div>
+                        <div class="info-value">Hindu</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">👑 Caste</div>
+                        <div class="info-value">Maratha (96 Kuli Maratha)</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">🙏 Kul Daivat</div>
+                        <div class="info-value">Nimgaon, Khandoba</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">
+                    <span class="section-icon">📏</span>
+                    Physical Attributes
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">📐 Height</div>
+                        <div class="info-value">5 ft 7 in</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">⚖️ Weight</div>
+                        <div class="info-value">75 Kg</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">✨ Complexion</div>
+                        <div class="info-value">Fair</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">🩸 Blood Group</div>
+                        <div class="info-value">A+</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">
+                    <span class="section-icon">🎓</span>
+                    Educational Qualifications
+                </div>
+                <div class="education-item">
+                    <div class="education-icon">📜</div>
+                    <div class="info-value">Diploma in Fire Safety</div>
+                </div>
+                <div class="education-item">
+                    <div class="education-icon">📜</div>
+                    <div class="info-value">Advanced Diploma in Industrial Safety</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">
+                    <span class="section-icon">👨‍👩‍👧‍👦</span>
+                    Family Details
+                </div>
+                <div class="family-member">
+                    <div class="family-icon">👨</div>
+                    <div>
+                        <strong>Father:</strong>
+                        Anil Tukaram Bende
+                    </div>
+                </div>
+                <div class="family-member">
+                    <div class="family-icon">👩</div>
+                    <div>
+                        <strong>Mother:</strong>
+                        Trupti Anil Bende
+                    </div>
+                </div>
+                <div class="family-member">
+                    <div class="family-icon">👰</div>
+                    <div>
+                        <strong>Sister:</strong>
+                        Shruthi Amit Arude (Married)
+                    </div>
+                </div>
+                <div class="family-member">
+                    <div class="family-icon">👨‍🦱</div>
+                    <div>
+                        <strong>Brother:</strong>
+                        Om Anil Bende (Unmarried)
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">
+                    <span class="section-icon">📞</span>
+                    Contact Information
+                </div>
+                <div class="contact-box">
+                    <div class="contact-item">
+                        <div class="contact-icon">🏠</div>
+                        <div>
+                            <strong>Address:</strong>
+                            Chhatrapati Sambhaji Maharaj Chowk, Bende Chawl, Manchar, Tal. Ambegaon, Dist. Pune - 410503
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div>
+                            <strong>Mobile:</strong>
+                            <a href="tel:9372683670" style="color: #667eea; text-decoration: none; font-weight: 600;">9372683670</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="print-btn" onclick="window.print()">🖨️ Print Biodata</button>
+        </div>
+    </div>
+</body>
+</html>
